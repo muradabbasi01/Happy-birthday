@@ -443,7 +443,7 @@
     </section>
 
     <footer style="text-align:center; padding:30px; color:#b886c0;">
-      <p>Made with ❤️ by Murad</p>
+      <p>Made with ❤️ by Muhammad Hammad Abbasi</p>
       <p>✨ Best Friends Forever ✨</p>
     </footer>
   </div>
@@ -584,6 +584,11 @@
         for(let i=1;i<=6;i++) {
           const div = document.createElement('div');
           div.className = 'gallery-item';
+          div.innerHTML = `<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect width='300' height='300' fill='%23231f4b'/%3E%3Ctext x='50%25' y='50%25' fill='%23d4af37' font-size='24' text-anchor='middle' dy='.3em'%3EPhoto ${i}%3C/text%3E%3C/svg%3E" alt="memory">`;
+          div.innerHTML = `<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect width='300' height='300' fill='%23231f4b'/%3E%3Ctext x='50%25' y='50%25' fill='%23d4af37' font-size='24' text-anchor='middle' dy='.3em'%3EPhoto ${i}%3C/text%3E%3C/svg%3E" alt="memory">`;
+          div.innerHTML = `<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect width='300' height='300' fill='%23231f4b'/%3E%3Ctext x='50%25' y='50%25' fill='%23d4af37' font-size='24' text-anchor='middle' dy='.3em'%3EPhoto ${i}%3C/text%3E%3C/svg%3E" alt="memory">`;
+          div.innerHTML = `<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect width='300' height='300' fill='%23231f4b'/%3E%3Ctext x='50%25' y='50%25' fill='%23d4af37' font-size='24' text-anchor='middle' dy='.3em'%3EPhoto ${i}%3C/text%3E%3C/svg%3E" alt="memory">`;
+          div.innerHTML = `<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect width='300' height='300' fill='%23231f4b'/%3E%3Ctext x='50%25' y='50%25' fill='%23d4af37' font-size='24' text-anchor='middle' dy='.3em'%3EPhoto ${i}%3C/text%3E%3C/svg%3E" alt="memory">`;
           div.innerHTML = `<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect width='300' height='300' fill='%23231f4b'/%3E%3Ctext x='50%25' y='50%25' fill='%23d4af37' font-size='24' text-anchor='middle' dy='.3em'%3EPhoto ${i}%3C/text%3E%3C/svg%3E" alt="memory">`;
           div.addEventListener('click', ()=> alert('📸 Lightbox preview for photo '+i));
           grid.appendChild(div);
