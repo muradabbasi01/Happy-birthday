@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 Happy Birthday Abdul Hadi</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #0a0a1a;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Loading Screen */
+    #loadingScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #0f0f2d, #020210);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+    }
+    
+    .loader-text {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #c49b2c, #f5e56c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 30px;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255,215,0,0.2);
+      border-top: 4px solid #d4af37;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Main Content - Hidden initially */
+    #mainContent {
+      display: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+      background: linear-gradient(to right, #c49b2c, #f9e076, #b983d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    
+    .subtitle {
+      font-size: 1.5rem;
+      color: #e0c9ff;
+      margin: 10px 0;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(128, 90, 213, 0.5);
+      cursor: pointer;
+      aspect-ratio: 1;
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    
+    h2 {
+      color: #f5e56c;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: rgba(18, 15, 35, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212,175,55,0.4);
+      border-radius: 30px;
+      padding: 30px;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* Countdown */
+    .countdown-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    
+    .countdown-item {
+      background: rgba(20,15,40,0.6);
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(212,175,55,0.5);
+      min-width: 80px;
+    }
+    
+    .countdown-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #f5e56c;
+    }
+    
+    .countdown-label {
+      color: #c0b0e0;
+      font-size: 0.8rem;
+    }
+
+    /* Gift Box */
+    .gift-box {
+      font-size: 5rem;
+      cursor: pointer;
+      display: inline-block;
+      margin: 30px;
+      transition: transform 0.3s;
+    }
+    
+    .gift-box:hover {
+      transform: scale(1.2);
+    }
+
+    /* Nav */
+    .glass-nav {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 15, 40, 0.5);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 50px;
+      padding: 12px 25px;
+      z-index: 999;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .glass-nav a {
+      color: #f0e6d2;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    
+    .glass-nav a:hover {
+      color: #f5e56c;
+    }
+
+    /* Timeline */
+    .timeline-card {
+      background: rgba(25, 20, 45, 0.6);
+      backdrop-filter: blur(14px);
+      border: 1px solid #b886c0;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #b886c0;
+    }
+
+    /* Fireworks message */
+    #fireworksMessage {
+      font-size: 2.5rem;
+      background: linear-gradient(45deg, #ffd966, #c49b2c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen">
+    <div class="loader-text">✨ Preparing Something Special...</div>
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="mainContent">
+    
+    <!-- Navigation -->
+    <nav class="glass-nav">
+      <a href="#home">Home</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#message">Message</a>
+      <a href="#memories">Memories</a>
+      <a href="#gift">Gift</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <h1>🎉 HAPPY BIRTHDAY<br>ABDUL HADI 🎉</h1>
+      <div class="subtitle">To My Best Friend ❤️</div>
+      <p style="font-size: 1.2rem; margin-top: 20px;">You are not just my best friend... You are my brother.</p>
+      
+      <!-- Countdown -->
+      <div class="countdown-container" id="countdownDisplay"></div>
+      <div id="fireworksMessage">🎉 HAPPY BIRTHDAY ABDUL HADI 🎂</div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+      <h2>✨ Abdul Hadi's Gallery</h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Message Section -->
+    <section id="message">
+      <h2>💌 A Letter for You</h2>
+      <div class="glass-card">
+        <p>Dear Abdul Hadi,</p>
+        <p>Happy Birthday to the most amazing friend anyone could ever ask for.</p>
+        <p>Thank you for standing beside me through every happiness and every difficult moment.</p>
+        <p>You are more than a friend. You are my brother.</p>
+        <p>May Allah bless you with happiness, good health, success, peace, and a beautiful future.</p>
+        <p>May all your dreams come true.</p>
+        <p>I pray our friendship lasts forever.</p>
+        <p>Happy Birthday once again.</p>
+        <p>Your Best Friend,<br><strong>Murad ❤️</strong></p>
+      </div>
+    </section>
+
+    <!-- Memories Timeline -->
+    <section id="memories">
+      <h2>📜 Our Timeline</h2>
+      <div id="timelineContainer"></div>
+    </section>
+
+    <!-- Gift Section -->
+    <section id="gift">
+      <h2>🎁 Open Your Gift</h2>
+      <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
+      <div id="giftMessage" style="font-size: 2rem; display: none;">❤️ I'll always be there for you.</div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>Made with ❤️ by Murad</p>
+      <p>✨ Best Friends Forever ✨</p>
+    </footer>
+  </div>
+
+  <script>
+    // ==========================================
+    // SIMPLE GUARANTEED LOADING SCREEN
+    // ==========================================
+    
+    console.log('Page loaded. Waiting 3 seconds...');
+    
+    // Hide loading screen after 3 seconds
+    setTimeout(function() {
+      console.log('Hiding loading screen now!');
+      document.getElementById('loadingScreen').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+      initWebsite();
+    }, 3000);
+
+    // ==========================================
+    // INITIALIZE WEBSITE
+    // ==========================================
+    function initWebsite() {
+      console.log('Website initializing...');
+      initCountdown();
+      initGallery();
+      initTimeline();
+    }
+
+    // ==========================================
+    // COUNTDOWN TIMER
+    // ==========================================
+    function initCountdown() {
+      const targetDate = new Date('2026-07-21T00:00:00');
+      const display = document.getElementById('countdownDisplay');
+      const msgDiv = document.getElementById('fireworksMessage');
+      
+      function update() {
+        const now = new Date();
+        const diff = targetDate - now;
+        
+        if (diff <= 0) {
+          display.style.display = 'none';
+          msgDiv.style.display = 'block';
+          return;
+        }
+        
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        
+        display.innerHTML = 
+          '<div class="countdown-item"><div class="countdown-number">' + d + '</div><div class="countdown-label">Days</div></div>' +
+          '<div class="countdown-item"><div class="countdown-number">' + h + '</div><div class="countdown-label">Hours</div></div>' +
+          '<div class="countdown-item"><div class="countdown-number">' + m + '</div><div class="countdown-label">Minutes</div></div>' +
+          '<div class="countdown-item"><div class="countdown-number">' + s + '</div><div class="countdown-label">Seconds</div></div>';
+      }
+      
+      update();
+      setInterval(update, 1000);
+    }
+
+    // ==========================================
+    // GALLERY WITH REAL PHOTOS
+    // ==========================================
+    function initGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+      
+      for (let i = 1; i <= 6; i++) {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        
+        // Create image element
+        const img = document.createElement('img');
+        img.src = 'photo' + i + '.jpg';
+        img.alt = 'Abdul Hadi Photo ' + i;
+        
+        // Fallback if image doesn't load
+        img.onerror = function() {
+          this.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%23231f4b%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23d4af37%22 font-size=%2220%22 text-anchor=%22middle%22 dy=%22.3em%22%3EPhoto ' + i + '%3C/text%3E%3C/svg%3E';
+        };
+        
+        // Click for lightbox
+        img.onclick = function() {
+          const lightbox = document.createElement('div');
+          lightbox.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+          
+          const lbImg = document.createElement('img');
+          lbImg.src = 'photo' + i + '.jpg';
+          lbImg.style.cssText = 'max-width:90%;max-height:90%;border-radius:20px;border:3px solid #d4af37;';
+          
+          lightbox.appendChild(lbImg);
+          document.body.appendChild(lightbox);
+          
+          lightbox.onclick = function() {
+            document.body.removeChild(lightbox);
+          };
+        };
+        
+        div.appendChild(img);
+        grid.appendChild(div);
+      }
+    }
+
+    // ==========================================
+    // MEMORY TIMELINE
+    // ==========================================
+    function initTimeline() {
+      const container = document.getElementById('timelineContainer');
+      const memories = [
+        'First Meeting',
+        'Crazy Adventures', 
+        'Best Moments',
+        'Late Night Talks',
+        'Unforgettable Memories',
+        'Future Together'
+      ];
+      
+      memories.forEach(function(mem) {
+        const card = document.createElement('div');
+        card.className = 'timeline-card';
+        card.innerHTML = '<h3>' + mem + '</h3><p>✨ A beautiful chapter in our friendship.</p>';
+        container.appendChild(card);
+      });
+    }
+
+    // ==========================================
+    // GIFT BOX
+    // ==========================================
+    function openGift() {
+      document.getElementById('giftBox').style.display = 'none';
+      document.getElementById('giftMessage').style.display = 'block';
+      
+      // Create hearts
+      for (let i = 0; i < 20; i++) {
+        setTimeout(function() {
+          const heart = document.createElement('div');
+          heart.textContent = '❤️';
+          heart.style.cssText = 'position:fixed;left:' + Math.random() * 100 + '%;top:50%;font-size:2rem;animation:floatUp 2s ease-out forwards;pointer-events:none;z-index:999;';
+          document.body.appendChild(heart);
+          setTimeout(function() { heart.remove(); }, 2000);
+        }, i * 100);
+      }
+    }
+
+    console.log('Script loaded successfully!');
+  </script>
+</body>
+</html>
