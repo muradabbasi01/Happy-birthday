@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>🎉 Happy Birthday Abdul Hadi | Best Friend Forever</title>
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* ----- GLOBAL RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a1a;
+      color: white;
+      overflow-x: hidden;
+      cursor: none;
+      scroll-behavior: smooth;
+      position: relative;
+    }
+
+    /* ----- CUSTOM CURSOR ----- */
+    .custom-cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(212, 175, 55, 0.9);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      mix-blend-mode: difference;
+      transition: transform 0.1s ease, width 0.2s, height 0.2s, background 0.2s;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 20px #c49b2c;
+    }
+
+    .cursor-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: #f5e56c;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10001;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px gold;
+    }
+
+    /* Ripple click effect */
+    .ripple {
+      position: fixed;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 215, 0, 0.4);
+      pointer-events: none;
+      z-index: 9999;
+      animation: rippleEffect 0.6s ease-out forwards;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes rippleEffect {
+      to {
+        width: 150px;
+        height: 150px;
+        opacity: 0;
+      }
+    }
+
+    /* ----- CANVAS BACKGROUNDS ----- */
+    #starCanvas, #fireworksCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* ----- LOADING SCREEN ----- */
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #0f0f2d, #020210);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100000;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      background: linear-gradient(135deg, #c49b2c, #f5e56c, #b886c0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255,215,0,0.2);
+      border-top: 4px solid #d4af37;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* ----- MAIN CONTENT ----- */
+    .main-content {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transition: opacity 0.5s;
+    }
+
+    /* ----- GLASSMORPHISM NAVBAR ----- */
+    .glass-nav {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1100px;
+      background: rgba(15, 15, 40, 0.4);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 60px;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      color: #f0e6d2;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+    .nav-links a:hover {
+      color: #f5e56c;
+      text-shadow: 0 0 12px gold;
+    }
+    .music-toggle {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid #c49b2c;
+      color: #ffd966;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      font-size: 1.3rem;
+    }
+
+    /* ----- SECTIONS ----- */
+    section {
+      padding: 100px 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 10vw, 6rem);
+      background: linear-gradient(to right, #c49b2c, #f9e076, #b983d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 20px;
+    }
+    .subtitle {
+      font-size: 1.8rem;
+      color: #e0c9ff;
+      margin: 10px 0;
+    }
+    .typing-text {
+      font-size: 1.5rem;
+      border-right: 2px solid gold;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+      animation: blink 0.8s infinite;
+      margin-top: 20px;
+    }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* Countdown */
+    .countdown-container {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 50px 0;
+      background: rgba(20,15,40,0.5);
+      backdrop-filter: blur(12px);
+      padding: 25px 40px;
+      border-radius: 80px;
+      border: 1px solid rgba(212,175,55,0.5);
+    }
+    .countdown-item {
+      text-align: center;
+    }
+    .countdown-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #f5e56c;
+      text-shadow: 0 0 20px #b886c0;
+    }
+    .countdown-label {
+      color: #c0b0e0;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .gallery-item {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(128, 90, 213, 0.5);
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: pointer;
+      background: #1a1030;
+      aspect-ratio: 1 / 1;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+    .gallery-item:hover {
+      box-shadow: 0 0 45px #d4af37;
+    }
+
+    /* Timeline cards */
+    .timeline-card {
+      background: rgba(25, 20, 45, 0.6);
+      backdrop-filter: blur(14px);
+      border: 1px solid #b886c0;
+      border-radius: 30px;
+      padding: 25px;
+      margin: 30px 0;
+      transition: 0.4s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      transform: translateX(0);
+    }
+
+    /* Glass card for letter etc */
+    .glass-card {
+      background: rgba(18, 15, 35, 0.45);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212,175,55,0.4);
+      border-radius: 48px;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.7);
+    }
+
+    /* Gift box */
+    .gift-box {
+      font-size: 5rem;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-block;
+      filter: drop-shadow(0 0 25px gold);
+      margin: 30px 0;
+    }
+    .gift-box:hover {
+      transform: scale(1.1);
+    }
+
+    /* Buttons */
+    button, .btn {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid #c49b2c;
+      color: #ffd966;
+      padding: 12px 28px;
+      border-radius: 40px;
+      backdrop-filter: blur(12px);
+      font-weight: 600;
+      transition: 0.4s;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: rgba(212,175,55,0.25);
+      box-shadow: 0 0 30px #c49b2c;
+    }
+
+    /* Floating elements */
+    .floating-elements {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .heart, .balloon, .sparkle {
+      position: absolute;
+      animation: floatUp 8s infinite;
+      opacity: 0.7;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.7; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .fireworks-message {
+      font-size: 4rem;
+      font-weight: bold;
+      background: linear-gradient(45deg, #ffd966, #c49b2c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #b886c0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Background Canvases -->
+  <canvas id="starCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader-text">✨ Preparing Something Special...</div>
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Background Music (autoplay after interaction) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="data:audio/mpeg;base64,SUQzBAAAAAABEVRYWFgAAAAtAAADY29tbWVudABCaXJ0aGRheSBTb25nIE11cmFkLi4uAFRYWFgAAAAaAAAAPgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" type="audio/mpeg">
+  </audio>
+
+  <!-- Main Website Content -->
+  <div class="main-content" id="mainContent">
+    <!-- Glassmorphism Navigation -->
+    <nav class="glass-nav">
+      <div style="color:gold; font-weight:bold;">✨ Abdul Hadi</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#message">Message</a>
+        <a href="#memories">Memories</a>
+        <a href="#gift">Gift</a>
+        <a href="#wish">Final Wish</a>
+      </div>
+      <div class="music-toggle" id="musicToggle">🎵</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <h1>🎉 HAPPY BIRTHDAY <br>ABDUL HADI 🎉</h1>
+      <div class="subtitle">To My Best Friend ❤️</div>
+      <div class="typing-text" id="typingElement"></div>
+      <div id="countdownDisplay" class="countdown-container"></div>
+      <div id="fireworksMessage" style="display:none;" class="fireworks-message">🎉 HAPPY BIRTHDAY ABDUL HADI 🎂</div>
+    </section>
+
+    <!-- Gallery Section with Real Photos -->
+    <section id="gallery">
+      <h2 style="text-align:center; color:#f5e56c; font-size:2.5rem;">✨ Abdul Hadi's Gallery</h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Message / Birthday Letter -->
+    <section id="message">
+      <div class="glass-card" id="letterCard">
+        <h2 style="color:#d4af37; margin-bottom:20px;">💌 A Letter for You</h2>
+        <div id="typewriterLetter" style="white-space: pre-wrap; font-size:1.2rem; line-height:1.8;"></div>
+      </div>
+    </section>
+
+    <!-- Memory Timeline -->
+    <section id="memories">
+      <h2 style="text-align:center; color:#c49b2c; font-size:2.5rem;">📜 Our Timeline</h2>
+      <div id="timelineContainer"></div>
+    </section>
+
+    <!-- Gift Box -->
+    <section id="gift" style="text-align:center;">
+      <h2 style="color:#f5e56c;">🎁 Open Your Gift</h2>
+      <div class="gift-box" id="giftBox">🎁</div>
+      <div id="giftMessage" style="margin-top:30px; font-size:2rem; display:none;">❤️ I'll always be there for you.</div>
+    </section>
+
+    <!-- Final Wish -->
+    <section id="wish" style="text-align:center;">
+      <div class="glass-card">
+        <h2>🌟 Final Wish</h2>
+        <p style="font-size:1.8rem; margin:20px;">May Allah bless you with endless joy. 🤲</p>
+        <p style="color:#ffd966;">Best Friends Forever</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with ❤️ by Murad</p>
+      <p>✨ Best Friends Forever ✨</p>
+    </footer>
+  </div>
+
+  <!-- Floating Hearts, Balloons, Sparkles -->
+  <div class="floating-elements" id="floatingElements"></div>
+
+  <script>
+    (function() {
+      // ----- COMPLETE BIRTHDAY WEBSITE ENGINE -----
+      
+      const loadingScreen = document.getElementById('loadingScreen');
+      const bgMusic = document.getElementById('bgMusic');
+      const musicToggle = document.getElementById('musicToggle');
+      let musicPlaying = false;
+
+      // ----- LOADING SCREEN: 3 seconds then reveal -----
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          loadingScreen.classList.add('hidden');
+          document.body.style.cursor = 'none';
+          startStarCanvas();
+          createFloatingElements();
+          initCountdown();
+          initTyping();
+          initGallery();        // Real photos gallery
+          initTimeline();
+          initLetterTypewriter();
+          initGift();
+          initCustomCursor();
+          initFireworksBackground();
+          setupMusicControl();
+          window.addEventListener('scroll', revealTimelineCards);
+        }, 3000);
+      });
+
+      // ----- STARFIELD BACKGROUND -----
+      function startStarCanvas() {
+        const canvas = document.getElementById('starCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const stars = [];
+        for (let i = 0; i < 200; i++) {
+          stars.push({ 
+            x: Math.random() * canvas.width, 
+            y: Math.random() * canvas.height, 
+            r: Math.random() * 2.5, 
+            speed: Math.random() * 0.5 + 0.1 
+          });
+        }
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = 'white';
+          stars.forEach(s => {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+            s.y += s.speed;
+            if (s.y > canvas.height) { 
+              s.y = 0; 
+              s.x = Math.random() * canvas.width; 
+            }
+          });
+          requestAnimationFrame(draw);
+        }
+        draw();
+        window.addEventListener('resize', () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        });
+      }
+
+      // ----- FLOATING ELEMENTS (hearts, balloons, stars) -----
+      function createFloatingElements() {
+        const container = document.getElementById('floatingElements');
+        setInterval(() => {
+          const el = document.createElement('div');
+          const types = ['❤️', '🎈', '✨', '🌟', '💫'];
+          el.textContent = types[Math.floor(Math.random() * types.length)];
+          el.className = 'heart';
+          el.style.left = Math.random() * 100 + '%';
+          el.style.fontSize = (Math.random() * 25 + 15) + 'px';
+          el.style.animationDuration = (Math.random() * 7 + 6) + 's';
+          container.appendChild(el);
+          setTimeout(() => el.remove(), 10000);
+        }, 600);
+      }
+
+      // ----- COUNTDOWN TIMER (Target: 21 July 2026) -----
+      function initCountdown() {
+        const targetDate = new Date('2026-07-21T00:00:00');
+        const display = document.getElementById('countdownDisplay');
+        const msgDiv = document.getElementById('fireworksMessage');
+        
+        function update() {
+          const now = new Date();
+          const diff = targetDate - now;
+          if (diff <= 0) {
+            display.style.display = 'none';
+            msgDiv.style.display = 'block';
+            launchMassiveFireworks();
+            return;
+          }
+          const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const m = Math.floor((diff / (1000 * 60)) % 60);
+          const s = Math.floor((diff / 1000) % 60);
+          display.innerHTML = `
+            <div class="countdown-item"><span class="countdown-number">${d}</span><div class="countdown-label">Days</div></div>
+            <div class="countdown-item"><span class="countdown-number">${h}</span>
